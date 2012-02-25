@@ -1,0 +1,4 @@
+= Build CFEngine =
+
+Read the [[INSTALL|http://github.com/cfengine/core/blob/master/INSTALL]]
+document for the list of pre-requisites and build instructions.
