@@ -20,7 +20,7 @@ Segfaults in CFEngine may be caused by the incorrect build environment or by
 bugs in CFEngine or the libraries it uses.
 
 * Install gdb.
-* Download [[gdbscript|gdbscript]] and save it to {{{/var/cfengine/bin/gdbscript}}}.
+* Download [[gdbscript|http://cfengine.com/files/gdbscript]] and save it to {{{/var/cfengine/bin/gdbscript}}}.
 * Prepend {{{/var/cfengine/bin/gdbscript}}} to the command line to run the
   faulting component,
 ** for all components, add {{{--verbose}}} option.
