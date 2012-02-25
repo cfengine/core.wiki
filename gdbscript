@@ -1,0 +1,40 @@
+#/bin/sh
+
+#---------------------------------------------------------------------
+usage() {
+    cat<<EOF
+Usage: ${0} program_name [program_args]
+
+Trace a given program using gdb.
+
+EOF
+}
+
+die() {
+    usage
+    echo 'error:' ${*}'.'
+    exit 1
+}
+
+
+#---------------------------------------------------------------------
+
+test "x${*}" = "x" && die 'no process given'
+
+LOG="/root/cfgdb-`basename ${1}`.txt"
+
+echo "outputting trace to '${LOG}'"
+
+exec gdb -batch-silent \
+    -ex 'set logging overwrite on' \
+    -ex "set logging file ${LOG}" \
+    -ex 'set logging on' \
+    -ex 'handle SIG33 pass nostop noprint' \
+    -ex 'set pagination 0' \
+    -ex 'run' \
+    -ex 'backtrace full' \
+    -ex 'x/16i $pc' \
+    -ex 'thread apply all backtrace' \
+    -ex 'quit' \
+    --args ${*} \
+    < /dev/null 
