@@ -1,4 +1,4 @@
 = CFEngine Wiki =
 
-* [[Build|How to build CFEngine]]
-* [[Troubleshooting|How to troubleshoot CFEngine]]
+* [[How to build CFEngine|Build]]
+* [[How to troubleshoot CFengine|Troubleshooting]]
