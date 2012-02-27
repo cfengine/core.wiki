@@ -27,7 +27,7 @@ CFEngine.
 
 If the bug is triggered by a particular policy, please trim down the policy to
 produce a "minimal example". Even better if you can turn it into an [[acceptance
-test|http://github.com/cfengine/core/blob/master/tests/acceptance/INSTALL]]. Minimal
+test|https://github.com/cfengine/core/blob/master/tests/acceptance/README]]. Minimal
 examples are generally added to testsuite for regression testing.
 
 == Reporting a bug ==
