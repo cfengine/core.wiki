@@ -32,4 +32,4 @@ examples are generally added to testsuite for regression testing.
 
 == Reporting a bug ==
 
-Open a new issue in [[https://cfengine.com/bugtracker/|bug tracker]], describe the problem, and attach all the gathered information.
+Open a new issue in [[bug tracker|https://cfengine.com/bugtracker/]], describe the problem, and attach all the gathered information.
