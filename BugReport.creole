@@ -1,35 +1,25 @@
 = Bug reporting =
 
-== Reproducing ==
+== Reproduce against the Latest Code ==
 
-Please test whether the bug you are encountering is reproducible with
-development version of CFEngine. In order to do [[Build|build]] the development
-version and see whether the bug still persists.
+Please test whether the bug you are encountering is reproducible with development version of CFEngine. To do that, [[Build|build]] the development version and see whether the bug still persists.
 
-If the bug has been fixed, you may still open a bugreport, and ask for a bugfix
-to be put into a next patch release. Note that we only issue patch releases for
-latest released minor/major release, so no patch releases will be made for (for
-example) 3.0.x series if 3.1.0 is already released.
+If the bug has been fixed, you may still open a bug report, and ask for a bug fix to be put into a next patch release. Note that we only issue patch releases for latest released minor/major release, so no patch releases will be made for (for example) 3.0.x series if 3.1.0 has already been released.
 
-== Checking with community ==
+== Check with the Community ==
 
-If the bug seems to be still present (and it is not a crash or another obvious
-defect), please check with community members (using IRC or mailing list) whether
-the observed behaviour is indended one.
+If the bug seems to be still present (and it is not a crash or another obvious defect), please check with other community members (using IRC or mailing list) whether the observed behaviour is intended. Maybe somebody can provide you with a workaround for the problem that you can use in the meantime.
 
-== Gathering information ==
+== Gather Information ==
 
-Please gather information about the problem: version of CFEngine (generally it
-should be a {{{HEAD}}} of git repository, as the bug should be reproducible in
-the development version), operating system, CPU architecture, any traces as
-described on [[Troubleshooting|troubleshooting]] page, and logs produced by
-CFEngine.
+Please gather information about the problem: version of CFEngine (generally it should be a {{{HEAD}}} of git repository, as the bug should be reproducible in the development version), operating system, CPU architecture, any traces as described on [[Troubleshooting|troubleshooting]] page, and logs produced by CFEngine.
 
-If the bug is triggered by a particular policy, please trim down the policy to
-produce a "minimal example". Even better if you can turn it into an [[acceptance
-test|https://github.com/cfengine/core/blob/master/tests/acceptance/README]]. Minimal
-examples are generally added to testsuite for regression testing.
+If the bug is triggered by a particular policy, please trim down the policy to produce a "minimal example". Even better if you can turn it into an [[acceptance test|https://github.com/cfengine/core/blob/master/tests/acceptance/README]]. Minimal examples are generally added to testsuite for regression testing.
 
-== Reporting a bug ==
+== Report the Bug ==
 
-Open a new issue in [[bug tracker|https://cfengine.com/bugtracker/]], describe the problem, and attach all the gathered information.
+Open a new issue in [[bug tracker|https://cfengine.com/bugtracker/]], describe the problem, and attach all the gathered information. A good way of describing the problem is to answer these three questions:
+
+# what did you do?
+# what you expected to happen?
+# what happened instead?
