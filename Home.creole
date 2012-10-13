@@ -1,6 +1,7 @@
 = CFEngine Wiki =
 
-* [[How to build CFEngine|Build]]
+* [[How to build CFEngine|Build]] 
+* [[How to build CFEngine On Cygwin|Building-on-Cygwin]]
 * [[How to troubleshoot CFengine|Troubleshooting]]
 * [[How to report bugs|BugReport]]
 * [[Community resources|Resources]]
