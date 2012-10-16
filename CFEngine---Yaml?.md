@@ -59,16 +59,25 @@ I don't really think CFEngine needs another dependency, so only implement the su
 **I AM NOT IN FAVOR OF A SWITCH** I think .cf and .yaml files should co-exists. I think that cf-promises should have a -yaml2cf flag to convert. I'm all for backwards compatibility.
 
 # What would it look like?
-    # body command control
-    main:
-        bundles:
+    # Comments still work in yaml - anyway parts in comments show
+    #   what the yaml would be converted to - or equvialent in .CF
+    # body command control {               <- Name change for simplicity
+    main: 
+        # bundlesequence => { "test" };    <- Name change for simplicity
+        bundles: 
             - test
-            
+        
+        # inputs => { "cfengine_stdlib.cf" };
         inputs:
             - cfengine_stdlib.cf
+    # }
     
-    # bundle agent test
+    # bundle agent test { <- body & bundle autodetected based on if vars, files, reports etc. are in it
+    #                          oh, and if type it ommitted, it is assumed to be common
     test:
+        vars:
+            # "s1" string => one;   <- Vars is a special case. This makes variables stand out. Type autodetected.
+            $s1 = one
         files:
             /tmp/testfile:
                 # comment => "this is for keeps"
@@ -78,4 +87,9 @@ I don't really think CFEngine needs another dependency, so only implement the su
                 # perms => m("612");
                 perms: m("612");
         reports:
+            # any:: <- case conditions syntax still works in yaml
             any::
+                # "s1 = $(s1)"; # <- A lot of parts are really simaliar, like I said
+                "s1 = $(s1)"
+    # }
+                
