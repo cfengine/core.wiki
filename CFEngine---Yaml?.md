@@ -1,4 +1,4 @@
-Reasons why CFEngine would benefit from YAML-based policy files.
+# Reasons why CFEngine would benefit from YAML-based policy files.
 
 1. **Easier to learn** 
 
@@ -9,3 +9,32 @@ Often there are others, lurking around the corners. Others that are not as intel
  _"Sissys (Sysadmins) already know the rubies, so give them the damn rubies (Chef)"_  - said no one ever. But perhaps thought by many.
 
 **Since this is such a breaking point for many CFEngine Inc. would financially benefit from simplifying the syntax** Switching to a YAML syntax would be a great start to that. In my implementation I plan to do a few things that will remove unnecessary details as well.
+
+Life easier when you focus on teaching noobs the DSL of CFEngine and not have to teach them both a syntax & also a DSL. I understood yaml the first time I visited yaml.org. I feel like others may have a simaliar experience.
+
+2. **Easier to transform**
+
+There are libraries for YAML. People can use those libraries to write or look over policies files a lot easier. This is a huge boon.
+
+It could also be a con, since policy files should be well thought over and designed, not automashed together by a machine. I think the pros outweigh the cons here. If you give people too much rope to hang themselves, a few might die, but the rest will build a bridge.
+
+3. **Easier for EYEs**
+
+Face the facts: reading yaml is easier. You get rid all the crud you don't need, and you allow yourself to experience a format that reads like a list. 
+
+Why is that good? Easier to read policies means more people will read them. More people reading them means that problems are more likely to be seen earlier. This is good.
+
+Write your policies in Japanese and you begin to trust the forieners.
+
+Plus, imagine a world were the policies are so easy to read you can just print them and your boss can read them.-... but that's impossible... right?
+
+4. **Easier for IDEs**
+
+It's just easier when it's a standard format. I couldn't get that eclipse plugin working, and I certainly wouldn't go back to emacs. Writing non-autoindented structured text is painful at best.
+
+Yaml. IDEs love it.
+
+4. Less to type
+
+Not much to say here but YAML is just less to type. That's good.
+
