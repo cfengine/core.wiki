@@ -7,7 +7,17 @@ By asperous (Andy Chase)
 
   Often there are others, lurking around the corners. Others that are not as intellectually advanced. The challange to teach these people .CF synax would be too great.
   
-  _"Sissys (Sysadmins) already know the rubies, so give them the damn rubies (Chef)"_  - said no one ever. But perhaps thought by many.
+  _"Sissys (Sysadmins) already know the rubies, so give them the damn rubies (Chef)"_  - said no one ever. But perhaps thought by many:
+
+  [_"cfengine3 configuration syntax is more difficult than the other three"_](http://forums.freebsd.org/showthread.php?t=28465)
+
+  [_"Admittedly, it is some kind of PITA to get to know Cfengine, i at least spent 24 Hours in migrating my puppet setup to Cfengine, but it was worth it!"_](http://uberblo.gs/2012/06/cfengine-bcfg2-chef-and-puppet)
+
+   [_"cfengine for example has a learning curve that makes hard to sell in any meaningful way to an ops team. "_](http://www.geekzone.co.nz/forums.asp?forumid=86&topicid=94647)
+
+  [_"There is a lot to know about CFEngine, which can make it hard for people new to the subject."_](http://verticalsysadmin.com/blog/uncategorized/guide-to-cfengine-3-body-of-knowledge)
+
+  [_", the language was overly complicated and the learning curve much steeper at the beginning: not exactly the features you want for a tool that should prompt people to use it."_](http://my.opera.com/marcomarongiu/blog/2012/06/17/why-i-gave-up-puppet-and-chose-cfengine-3)
 
   **Since this is such a breaking point for many CFEngine Inc. would financially benefit from simplifying the syntax** Switching to a YAML syntax would be a great start to that. In my implementation I plan to do a few things that will remove unnecessary details as well.
 
