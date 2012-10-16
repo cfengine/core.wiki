@@ -42,6 +42,8 @@ By asperous (Andy Chase)
 
 It's my personal favorite. No really, it's the most human readable and easily writable format; except nothing. CF syntax is sparse compared to json.
 
+Plus yaml is simaliar to .CF syntax. Just standardized and cleaner. You're still going to have the vars: and the any::, so don't worry about that Mark Burgess.
+
 Also it's declarative. It's not a programming language or based on one. It's just structured data, and that's exactly what CF syntax is. It's really a great fit.
 
 # So what am I going to do about it?
