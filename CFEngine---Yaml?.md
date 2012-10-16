@@ -41,7 +41,7 @@ By asperous (Andy Chase)
 
 # Why Yaml?
 
-It's my personal favorite. No really, it's the most human readable and easily writable format; except nothing. CF syntax is sparse compared to json.
+It's my personal favorite. No really, it's the most human readable and easily writable format, I don't think anything else would justify doing this for. CF syntax is sparse compared to something like json or (dare I say it's terrible name) xml.
 
 Plus yaml is simaliar to .CF syntax. Just standardized and cleaner. You're still going to have the vars: and the any::, so don't worry about that Mark Burgess.
 
