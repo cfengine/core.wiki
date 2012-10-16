@@ -2,6 +2,7 @@ By asperous (Andy Chase)
 # Reasons why CFEngine would benefit from YAML-based policy files.
 
 1. **Easier to learn** 
+
   When looking for a configuration managment/provisioning engine the biggest thing I saw about CFEngine was although it was very rooted in solid ideas, the syntax was too much of a road block. A road block, not just for the people who wanted to intregrate it into their systems, but very few sysadmins are alone in their sysadminhood. 
 
   Often there are others, lurking around the corners. Others that are not as intellectually advanced. The challange to teach these people .CF synax would be too great.
