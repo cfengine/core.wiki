@@ -56,3 +56,24 @@ I don't really think CFEngine needs another dependency, so only implement the su
 
 **I AM NOT IN FAVOR OF A SWITCH** I think .cf and .yaml files should co-exists. I think that cf-promises should have a -yaml2cf flag to convert. I'm all for backwards compatibility.
 
+# What would it look like?
+    # body command control
+    main:
+        bundles:
+            - test
+            
+        inputs:
+            - cfengine_stdlib.cf
+    
+    # bundle agent test
+    test:
+        files:
+            /tmp/testfile:
+                # comment => "this is for keeps"
+                comment: this is for keeps
+                create: true
+                # Semicolon represents function
+                # perms => m("612");
+                perms: m("612");
+        reports:
+            any::
