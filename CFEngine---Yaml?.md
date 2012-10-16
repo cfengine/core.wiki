@@ -73,7 +73,7 @@ I don't really think CFEngine needs another dependency, so only implement the su
     # }
     
     # bundle agent test { <- body & bundle autodetected based on if vars, files, reports etc. are in it
-    #                          oh, and if type it ommitted, it is assumed to be common
+    #                          oh, and if type is ommitted, it is assumed to be common
     test:
         vars:
             # "s1" string => one;   <- Vars is a special case. This makes variables stand out. Type autodetected.
