@@ -17,6 +17,6 @@ Notes during my attempt:
 
 Steps:
 * ./autogen.sh
-* make; make; make; make; make; (See note 2)
+* make; (If you get an error when it starts building the docs, just keeping 'make'ing, it may bypass it and complete the build- related to note 2 above)
 * make install
 
