@@ -1,4 +1,4 @@
-
+By asperous (Andy Chase)
 # Reasons why CFEngine would benefit from YAML-based policy files.
 
 1. **Easier to learn** 
