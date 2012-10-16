@@ -1,3 +1,4 @@
+
 # Reasons why CFEngine would benefit from YAML-based policy files.
 
 1. **Easier to learn** 
@@ -36,4 +37,22 @@
 4. **Less to type**
 
   Not much to say here but YAML is just less to type. That's good.
+
+# Why Yaml?
+
+It's my personal favorite. No really, it's the most human readable and easily writable format; except nothing. CF syntax is sparse compared to json.
+
+Also it's declarative. It's not a programming language or based on one. It's just structured data, and that's exactly what CF syntax is. It's really a great fit.
+
+# So what am I going to do about it?
+
+Nothing. Just sit here and complain. **NOT**
+
+I'm going to write a yaml to cf converter and share it with you guys. I'm going to write it in python because I'm lazy and hopefully someone can convert it to C.
+
+I think that eventually cf-promises could have it built in and just let it read .yaml as well as .cf.
+
+I don't really think CFEngine needs another dependency, so only implement the sub-set of yaml that is actually used in policies and just compile that in.
+
+**I AM NOT IN FAVOR OF A SWITCH** I think .cf and .yaml files should co-exists. I think that cf-promises should have a -yaml2cf flag to convert. I'm all for backwards compatibility.
 
