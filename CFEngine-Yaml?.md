@@ -57,50 +57,77 @@ Plus yaml is simaliar to .CF syntax. Just standardized and cleaner. You're still
 
 Also it's declarative. It's not a programming language or based on one. It's just structured data, and that's exactly what CF syntax is. It's really a great fit.
 
-# So what am I going to do about it?
-
-Nothing. Just sit here and complain. **NOT**
-
-I'm going to write a yaml to cf converter and share it with you guys. I'm going to write it in python because I'm lazy and hopefully someone can convert it to C.
-
-I think that eventually cf-promises could have it built in and just let it read .yaml as well as .cf.
-
 I don't really think CFEngine needs another dependency, so only implement the sub-set of yaml that is actually used in policies and just compile that in.
 
-**I AM NOT IN FAVOR OF A SWITCH** I think .cf and .yaml files should co-exists. I think that cf-promises should have a -yaml2cf flag to convert. I'm all for backwards compatibility.
+**I AM NOT IN FAVOR OF A SWITCH** I think the new formats should co-exists. I'm all for backwards compatibility.
 
-# What would it look like?
-    # Comments still work in yaml - anyway parts in comments show
-    #   what the yaml would be converted to - or equvialent in .CF
-    # body command control {               <- Name change for simplicity
-    main: 
-        # bundlesequence => { "test" };    <- Name change for simplicity
-        bundles: 
-            - test
-        
-        # inputs => { "cfengine_stdlib.cf" };
-        inputs:
-            - cfengine_stdlib.cf
-    # }
+# So what am I going to do about it?
+
+I have taken the freedom to spend many many hours implementing my idea exactly using the community code.
+
+The only changes I made are to the yacc parser file and lex lexing file. My implementation is COMPLETLY backwards compatible. The two can coexist even in the same file.
+
+# What changes have I made specifically?
+
+Remember that the goal is simplicity, ease of learning, as well as yaml-compliance.
+
+1. Body Common Control {} is now Main:
+
+This is the most important Body delcaration of the entire file. If people new to the file can't find the starting point of the rest of the system, they can't center themselves and they don't know what's going on.
+
+It is the index that makes the rest fall into place.
+
+I chose main because that's the standard entry point in many language like C.
+
+# What does it look like?
+
     
-    # bundle agent test { <- body & bundle autodetected based on if vars, files, reports etc. are in it
-    #                          oh, and if type is ommitted, it is assumed to be common
-    test:
-        vars:
-            # "s1" string => one;   <- Vars is a special case. This makes variables stand out. Type autodetected.
-            $s1 = one
-        files:
-            /tmp/testfile:
-                # comment => "this is for keeps"
-                comment: this is for keeps
-                create: true
-                # Semicolon represents function
-                # perms => m("612");
-                perms: m("612");
-        reports:
-            # any:: <- case conditions syntax still works in yaml
+
+    ###############################################################################
+    #
+    #   promises.cf - Basic Policy for Community
+    #
+    # Hash Comments still valud in yaml - anyway parts in comments show
+    ###############################################################################
+
+    # body command control {     <- Special case, really draws it out.
+    main:
+        # Bundles are renamed to promises (or proms) - there may be some library issues with this
+
+        promises =: 
+            # Common bundles first for best practice
+            -   "def"
+            # Agent bundles from here
+            -   "test"
+    
+        inputs =:
+            # Global common bundles
+              - "def.cf"
+            # Control body for all agents
+              - "controls/cf_agent.cf"
+              - "controls/cf_execd.cf"
+              - "controls/cf_monitord.cf"
+              - "controls/cf_report.cf"
+              - "controls/cf_runagent.cf"
+              - "controls/cf_serverd.cf"
+            # COPBL/Custom libraries
+              - "libraries/cfengine_stdlib.cf"
+            # User services from here
+              - "services/init_msg.cf"
+    
+        version =: "Community Promises.cf 3.4.0"
+    
+    proms agent test():
+        methods:
             any::
-                # "s1 = $(s1)"; # <- A lot of parts are really simaliar, like I said
-                "s1 = $(s1)"
-    # }
-                
+                "INIT MSG" : {
+                    usebundle =: init_msg,
+                    comment =: "Just a pre-defined policy bundled with the package",
+                    handle =: "main_methods_any_init_msg"
+                }
+    
+                "test": {
+                     usebundle =: init_msg,
+                     comment =: "Just a pre-defined policy bundled with the package",
+                     handle =: "main_methods_any_init_msg"
+                }
