@@ -5,3 +5,6 @@
 * [[How to troubleshoot CFengine|Troubleshooting]]
 * [[How to report bugs|BugReport]]
 * [[Community resources|Resources]]
+
+= Community Suggestions =
+* [[New CFEngine Syntax |CFEngine Yaml?]]
