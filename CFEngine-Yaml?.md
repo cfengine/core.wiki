@@ -79,18 +79,14 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
   I chose main because that's the standard entry point in many language like C. Other alternatives I considered was index & *. Star wasn't YAML compliant, and I figured sysadmins were more familiar to C than html.
 
-2. Bundlesequence is now promises
-
-  See below. It is for consistency with the new name change.
-
-2. Body is now attr and Bundles are now proms
+2. Body is now attr
 
   First off I wanted a much bigger name difference between the two.
   They should be completely different.
 
   Since bodies are just promise attribute declarations I thought it would make sense to call them attr.
 
-  'Bundles' is the strangest term for "A collection of Promises". It's the wrong term, we should focus on what they are, the structure allows you to store promises. Anyway proms is short for promises if you didn't catch that already.
+  ~~'Bundles' is the strangest term for "A collection of Promises". It's the wrong term, we should focus on what they are, the structure allows you to store promises. Anyway proms is short for promises if you didn't catch that already.~~
 
 3. => is now =:
 
@@ -102,13 +98,13 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
   Pretty amazing if you ask me, but take a look at the code example below.
 
-5. Body & Bundle (Or Attr & Proms) declarations now need parameters braces and a colon
+5. Body & Bundle declarations now need parameters braces and a colon
 
   The reason why I want to include parameters is to show that they can be added. The colon is for YAML.
 
   NOTE: main: doesn't use parameter braces. Who would pass parameters to it?
 
-6. Body & Bundle (Or Attr & Proms) declarations don't need curly braces
+6. Body & Bundle declarations don't need curly braces
 
   For YAML conformance and for less typing.
 
@@ -134,7 +130,7 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
 
     # body command control {     <- Special case, really draws it out.
     main:
-        promises =:     # <- Bundlesequence renamed to promises
+        bundlesequence =:     # <- Bundlesequence renamed to promises
             # Common bundles first for best practice
             -   "def"
             # Agent bundles from here
@@ -157,8 +153,7 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
     
         version =: "Community Promises.cf 3.4.0"
     
-    # Bundles are renamed to promises (or proms), the Body tag is renamed to attr
-    proms agent test():
+    bundle agent test():
         methods:
             any::
                 "INIT MSG" : { # <- Need a curly here for YAML compliance
