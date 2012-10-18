@@ -120,7 +120,7 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
 
 # So what does it look like?
   
-
+```yaml
     ###############################################################################
     #
     #   promises.cf - Basic Policy for Community
@@ -170,3 +170,4 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
         reports:
             cfengine_3::
                "Hello world!" : {}
+```
