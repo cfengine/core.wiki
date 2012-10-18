@@ -102,15 +102,23 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
   Pretty amazing if you ask me, but take a look at the code example below.
 
-5. Body & Bundle (Or Attrs & Proms) declarations now need parameters and a colon
+5. Body & Bundle (Or Attrs & Proms) declarations now need parameters braces and a colon
 
   The reason why I want to include parameters is to show that they can be added. The colon is for YAML.
 
+  NOTE: main: doesn't use parameter braces. Who would pass parameters to it?
+
 6. Body & Bundle (Or Attr & Proms) declarations don't need curly braces
 
-  For YAML conformance and for less typing
+  For YAML conformance and for less typing.
 
-7. 
+7. Promisers NEED curly braces, Promises need to end in a comma.
+
+  What? I ADDED extra syntax?! Crazy I know, but it's for a good reason. First of all it's important that CFEngine doesn't mix up promises and who promised them. Imagine if you forgot an attribute and a semicolon? CFEngine would just keep going!! That's not a safe parsing behavior.
+
+  Also it's for YAML compliance, this style in yaml is called a 'flow block'
+
+  Third, it's for the internal CFEngine parser. Since white space isn't look at, it can be ambiguous to have attributes and promise types right next to each other without a separator. Especially since CFEngine accepts any type of input in both of these places. This is were I tried to use new line tokenization, but it ended up being too complicated and require writing unsafe code.
 
 
 # What does it look like?
