@@ -102,7 +102,7 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
   Pretty amazing if you ask me, but take a look at the code example below.
 
-5. Body & Bundle (Or Attrs & Proms) declarations now need parameters braces and a colon
+5. Body & Bundle (Or Attr & Proms) declarations now need parameters braces and a colon
 
   The reason why I want to include parameters is to show that they can be added. The colon is for YAML.
 
