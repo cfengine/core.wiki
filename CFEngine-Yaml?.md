@@ -130,7 +130,7 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
 
     # body command control {     <- Special case, really draws it out.
     main:
-        bundlesequence =:     # <- Bundlesequence renamed to promises
+        bundlesequence =: 
             # Common bundles first for best practice
             -   "def"
             # Agent bundles from here
