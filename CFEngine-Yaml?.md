@@ -134,9 +134,9 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
 
     # body command control {     <- Special case, really draws it out.
     main:
-        # Bundles are renamed to promises (or proms) - there may be some library issues with this
+        
 
-        promises =: 
+        promises =:     # <- Bundlesequence renamed to promises
             # Common bundles first for best practice
             -   "def"
             # Agent bundles from here
@@ -159,10 +159,11 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
     
         version =: "Community Promises.cf 3.4.0"
     
+    # Bundles are renamed to promises (or proms), the Body tag is renamed to attr
     proms agent test():
         methods:
             any::
-                "INIT MSG" : {
+                "INIT MSG" : { # <- Need a curly here for YAML compliance
                     usebundle =: init_msg,
                     comment =: "Just a pre-defined policy bundled with the package",
                     handle =: "main_methods_any_init_msg"
