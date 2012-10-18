@@ -129,7 +129,7 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
     #
     #   promises.cf - Basic Policy for Community
     #
-    # Hash Comments still valud in yaml - anyway parts in comments show
+    # Hash Comments still valid in yaml
     ###############################################################################
 
     # body command control {     <- Special case, really draws it out.
