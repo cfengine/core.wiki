@@ -88,7 +88,7 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
   First off I wanted a much bigger name difference between the two.
   They should be completely different.
 
-  Since bodies are just promise attribute declarations I thought it would make since to call them attr.
+  Since bodies are just promise attribute declarations I thought it would make sense to call them attr.
 
   'Bundles' is the strangest term for "A collection of Promises". It's the wrong term, we should focus on what they are, the structure allows you to store promises. Anyway proms is short for promises if you didn't catch that already.
 
