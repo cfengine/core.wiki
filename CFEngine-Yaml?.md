@@ -17,18 +17,15 @@ By asperous (Andy Chase)
             -   "test"
     
         inputs =:
-            # Global common bundles
+            # Backwards compatible, tested in all these files:
               - "def.cf"
-            # Control body for all agents
               - "controls/cf_agent.cf"
               - "controls/cf_execd.cf"
               - "controls/cf_monitord.cf"
               - "controls/cf_report.cf"
               - "controls/cf_runagent.cf"
               - "controls/cf_serverd.cf"
-            # COPBL/Custom libraries
               - "libraries/cfengine_stdlib.cf"
-            # User services from here
               - "services/init_msg.cf"
     
         version =: "Community Promises.cf 3.4.0"
