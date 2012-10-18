@@ -172,3 +172,6 @@ And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant
                      comment =: "Just a pre-defined policy bundled with the package",
                      handle =: "main_methods_any_init_msg"
                 }
+        reports:
+            cfengine_3::
+               "Hello world!" : {}
