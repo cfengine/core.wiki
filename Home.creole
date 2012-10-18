@@ -7,4 +7,4 @@
 * [[Community resources|Resources]]
 
 = Community Suggestions =
-* [[New CFEngine Syntax |CFEngine Yaml?]]
+* [[CFEngine Yaml Syntax |CFEngine Yaml?]]
