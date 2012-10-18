@@ -19,7 +19,7 @@ By asperous (Andy Chase)
 
   [_", the language was overly complicated and the learning curve much steeper at the beginning: not exactly the features you want for a tool that should prompt people to use it."_](http://my.opera.com/marcomarongiu/blog/2012/06/17/why-i-gave-up-puppet-and-chose-cfengine-3)
 
-  **Since this is such a breaking point for many CFEngine Inc. would financially benefit from simplifying the syntax** Switching to a YAML syntax would be a great start to that. In my implementation I plan to do a few things that will remove unnecessary details as well.
+  **Since this is such a breaking point for many, CFEngine Inc. would financially benefit from simplifying the syntax** Switching to a YAML syntax would be a great start to that. In my implementation I plan to do a few things that will remove unnecessary details as well.
 
   Life easier when you focus on teaching noobs the DSL of CFEngine and not have to teach them both a syntax & also a DSL. I understood yaml the first time I visited yaml.org. I feel like others may have a simaliar experience.
 
