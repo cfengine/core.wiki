@@ -11,9 +11,7 @@ By asperous (Andy Chase)
     # body command control {     <- Special case, really draws it out.
     main:
         bundlesequence =: 
-            # Common bundles first for best practice
             -   "def"
-            # Agent bundles from here
             -   "test"
     
         inputs =:
