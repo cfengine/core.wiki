@@ -1,4 +1,57 @@
 By asperous (Andy Chase)
+
+```yaml
+    ###############################################################################
+    #
+    #   promises.cf - Basic Policy for Community
+    #
+    # Hash Comments still valid in yaml
+    ###############################################################################
+
+    # body command control {     <- Special case, really draws it out.
+    main:
+        bundlesequence =: 
+            # Common bundles first for best practice
+            -   "def"
+            # Agent bundles from here
+            -   "test"
+    
+        inputs =:
+            # Global common bundles
+              - "def.cf"
+            # Control body for all agents
+              - "controls/cf_agent.cf"
+              - "controls/cf_execd.cf"
+              - "controls/cf_monitord.cf"
+              - "controls/cf_report.cf"
+              - "controls/cf_runagent.cf"
+              - "controls/cf_serverd.cf"
+            # COPBL/Custom libraries
+              - "libraries/cfengine_stdlib.cf"
+            # User services from here
+              - "services/init_msg.cf"
+    
+        version =: "Community Promises.cf 3.4.0"
+    
+    bundle agent test():
+        methods:
+            any::
+                "INIT MSG" : { # <- Need a curly here for YAML compliance
+                    usebundle =: init_msg,
+                    comment =: "Just a pre-defined policy bundled with the package",
+                    handle =: "main_methods_any_init_msg"
+                }
+    
+                "test": {
+                     usebundle =: init_msg,
+                     comment =: "Just a pre-defined policy bundled with the package",
+                     handle =: "main_methods_any_init_msg"
+                }
+        reports:
+            cfengine_3::
+               "Hello world!" : {}
+```
+
 # Reasons why CFEngine would benefit from YAML-based policy files.
 
 1. **Easier to learn** 
@@ -117,57 +170,3 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
   Third, it's for the internal CFEngine parser. Since white space isn't look at, it can be ambiguous to have attributes and promise types right next to each other without a separator. Especially since CFEngine accepts any type of input in both of these places. This is were I tried to use new line tokenization, but it ended up being too complicated and require writing unsafe code.
 
 And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant, and easier for newbies.
-
-# So what does it look like?
-  
-```yaml
-    ###############################################################################
-    #
-    #   promises.cf - Basic Policy for Community
-    #
-    # Hash Comments still valid in yaml
-    ###############################################################################
-
-    # body command control {     <- Special case, really draws it out.
-    main:
-        bundlesequence =: 
-            # Common bundles first for best practice
-            -   "def"
-            # Agent bundles from here
-            -   "test"
-    
-        inputs =:
-            # Global common bundles
-              - "def.cf"
-            # Control body for all agents
-              - "controls/cf_agent.cf"
-              - "controls/cf_execd.cf"
-              - "controls/cf_monitord.cf"
-              - "controls/cf_report.cf"
-              - "controls/cf_runagent.cf"
-              - "controls/cf_serverd.cf"
-            # COPBL/Custom libraries
-              - "libraries/cfengine_stdlib.cf"
-            # User services from here
-              - "services/init_msg.cf"
-    
-        version =: "Community Promises.cf 3.4.0"
-    
-    bundle agent test():
-        methods:
-            any::
-                "INIT MSG" : { # <- Need a curly here for YAML compliance
-                    usebundle =: init_msg,
-                    comment =: "Just a pre-defined policy bundled with the package",
-                    handle =: "main_methods_any_init_msg"
-                }
-    
-                "test": {
-                     usebundle =: init_msg,
-                     comment =: "Just a pre-defined policy bundled with the package",
-                     handle =: "main_methods_any_init_msg"
-                }
-        reports:
-            cfengine_3::
-               "Hello world!" : {}
-```
