@@ -77,7 +77,21 @@ This is the most important Body delcaration of the entire file. If people new to
 
 It is the index that makes the rest fall into place.
 
-I chose main because that's the standard entry point in many language like C.
+I chose main because that's the standard entry point in many language like C. Other alternatives I considered was index & *. Star wasn't YAML compliant, and I figured sysadmins were more familiar to C than html.
+
+2. Bundlesequence is now promises
+
+See below for consistency with the new name change.
+
+2. Body is now attr and Bundles are now proms
+
+First off I wanted a much bigger name difference between the two.
+They should be completely different.
+
+Since bodies are just promise attribute declarations I thought it would make since to call them attr.
+
+Bundles is the strangest term for "A collection of Promises". Imagine calling them Collection: It's the wrong term for these things. Promises
+
 
 # What does it look like?
 
