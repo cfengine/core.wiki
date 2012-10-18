@@ -73,24 +73,44 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
 1. Body Common Control {} is now Main:
 
-This is the most important Body delcaration of the entire file. If people new to the file can't find the starting point of the rest of the system, they can't center themselves and they don't know what's going on.
+  This is the most important Body declaration of the entire file. If people new to the file can't find the starting point of the rest of the system, they can't center themselves and they don't know what's going on.
 
-It is the index that makes the rest fall into place.
+  It is the index that makes the rest fall into place.
 
-I chose main because that's the standard entry point in many language like C. Other alternatives I considered was index & *. Star wasn't YAML compliant, and I figured sysadmins were more familiar to C than html.
+  I chose main because that's the standard entry point in many language like C. Other alternatives I considered was index & *. Star wasn't YAML compliant, and I figured sysadmins were more familiar to C than html.
 
 2. Bundlesequence is now promises
 
-See below for consistency with the new name change.
+  See below. It is for consistency with the new name change.
 
 2. Body is now attr and Bundles are now proms
 
-First off I wanted a much bigger name difference between the two.
-They should be completely different.
+  First off I wanted a much bigger name difference between the two.
+  They should be completely different.
 
-Since bodies are just promise attribute declarations I thought it would make since to call them attr.
+  Since bodies are just promise attribute declarations I thought it would make since to call them attr.
 
-Bundles is the strangest term for "A collection of Promises". Imagine calling them Collection: It's the wrong term for these things. Promises
+  'Bundles' is the strangest term for "A collection of Promises". It's the wrong term, we should focus on what they are, the structure allows you to store promises. Anyway proms is short for promises if you didn't catch that already.
+
+3. => is now =:
+
+  This is for two reason. One for YAML compliancy. Two because it makes var assignment look more like an assignment. I couldn't make it just : because of how YACC works. It would be too ambigious.
+
+  Now is a good time to make an important note. I did not tokenize newlines or whitespace at all. Even though YAML looks at whitespace; I tried, believe me, but it was just too complicated to have YACC handle that kind of input.
+
+4. Lists can be made in YAML format
+
+  Pretty amazing if you ask me, but take a look at the code example below.
+
+5. Body & Bundle (Or Attrs & Proms) declarations now need parameters and a colon
+
+  The reason why I want to include parameters is to show that they can be added. The colon is for YAML.
+
+6. Body & Bundle (Or Attr & Proms) declarations don't need curly braces
+
+  For YAML conformance and for less typing
+
+7. 
 
 
 # What does it look like?
