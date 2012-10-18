@@ -1,8 +1,8 @@
-# Troubleshoot CFEngine =
+# Troubleshoot CFEngine 
 
 Please follow the steps below before [[submitting a bug|BugReport]].
 
-## CFEngine appears to hang ==
+## CFEngine appears to hang 
 
 It is important to determine what is hanging, i.e. whether it is CFEngine itself
 or something that CFEngine is interacting with. Run the program with `-v` and
@@ -14,7 +14,7 @@ Common causes of hanging processes:
 * Berkeley DB database corruption: try to delete `*_db` files in `/var/cfengine`
 * Command processes that do not properly close their file descriptiors of child processes. Try running the commands with a shell enabled (`use_shell => "yes"`) and use `</dev/null >/dev/null` to close the descriptors.
 
-## CFEngine generates a segmentation fault ==
+## CFEngine generates a segmentation fault 
 
 Segfaults in CFEngine may be caused by the incorrect build environment or by
 bugs in CFEngine or the libraries it uses.
@@ -37,7 +37,7 @@ Program received signal SIGSEGV, Segmentation fault.
 
 Obtain the trace from `/root/cfgdb-*.txt`
 
-## Memory leak ==
+## Memory leak 
 
 * Install [[Valgrind|http://valgrind.org/]].
 * Run the leaking CFEngine component inside valgrind
@@ -61,12 +61,12 @@ After a successful memory trace has been obtained in `/root/valgrind-*.txt`,
 check the end of the trace to verify that at least 10-20MB are lost. Otherwise,
 rerun the tracing for a longer period of time to gather enough data.
 
-## Lots of cf-agents are piling up in the process table ===
+## Lots of cf-agents are piling up in the process table 
 
 Probably CFEngine is getting stuck on the long task. Kill the existing
 processes, and run `cf-agent -v` to see what's going on.
 
-## Promises are not evaluated on second run ==
+## Promises are not evaluated on second run 
 
 This is not a bug, but a feature. Have a look at [["Locks"
 section|https://cfengine.com/manuals/cf3-reference#When-and-where-are-promises-made_003f]]
