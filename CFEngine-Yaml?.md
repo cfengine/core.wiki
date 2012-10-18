@@ -116,14 +116,14 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
   What? I ADDED extra syntax?! Crazy I know, but it's for a good reason. First of all it's important that CFEngine doesn't mix up promises and who promised them. Imagine if you forgot an attribute and a semicolon? CFEngine would just keep going!! That's not a safe parsing behavior.
 
-  Also it's for YAML compliance, this style in yaml is called a 'flow block'
+  Also it's for YAML compliance, this style in yaml is called a mapping 'flow style'.
 
   Third, it's for the internal CFEngine parser. Since white space isn't look at, it can be ambiguous to have attributes and promise types right next to each other without a separator. Especially since CFEngine accepts any type of input in both of these places. This is were I tried to use new line tokenization, but it ended up being too complicated and require writing unsafe code.
 
+And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant, and easier for newbies.
 
-# What does it look like?
-
-    
+# So what does it look like?
+  
 
     ###############################################################################
     #
