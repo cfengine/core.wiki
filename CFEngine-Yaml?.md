@@ -10,7 +10,7 @@ By asperous (Andy Chase) [Pull request here.](https://github.com/cfengine/core/p
 
     # body command control {     <- Special case, really draws it out.
     main:
-        bundlesequence =: 
+        bundles =: # <- Synonym for bundlesequence
               - "def"
               - "test"
     
@@ -31,20 +31,19 @@ By asperous (Andy Chase) [Pull request here.](https://github.com/cfengine/core/p
     bundle agent test():
         methods:
             any::
-                "INIT MSG" : { # <- Need a curly here for YAML compliance
-                    usebundle =: init_msg,
-                    comment =: "Just a pre-defined policy bundled with the package",
-                    handle =: "main_methods_any_init_msg"
-                }
+                ^"INIT MSG": # <- Promisers need to wear a hat ^
+                    -- usebundle =: init_msg # <- Double dash for constraint
+                    -- comment =: "Just a pre-defined policy bundled with the package"
+                    -- handle =: "main_methods_any_init_msg"
     
-                "test": {
-                     usebundle =: init_msg,
-                     comment =: "Just a pre-defined policy bundled with the package",
-                     handle =: "main_methods_any_init_msg"
-                }
+                ^"test":
+                     -- usebundle =: init_msg
+                     -- comment =: "Just a pre-defined policy bundled with the package"
+                     -- handle =: "main_methods_any_init_msg"
+
         reports:
             cfengine_3::
-               "Hello world!" : {}
+               ^"Hello world!" :
 ```
 
 # Reasons why CFEngine would benefit from YAML-based policy files.
@@ -142,7 +141,7 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
 4. Lists can be made in YAML format
 
-  Pretty amazing if you ask me, but take a look at the code example below.
+  Pretty amazing if you ask me, but take a look at the code example above.
 
 5. Body & Bundle declarations now need parameters braces and a colon
 
@@ -154,12 +153,8 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
   For YAML conformance and for less typing.
 
-7. Promisers NEED curly braces, Promises need to end in a comma.
+7. Promisers need to wear a hat (they need to start with a circumflex), & Promises need to start with a double dash --.
 
-  What? I ADDED extra syntax?! Crazy I know, but it's for a good reason. First of all it's important that CFEngine doesn't mix up promises and who promised them. Imagine if you forgot an attribute and a semicolon? CFEngine would just keep going!! That's not a safe parsing behavior.
-
-  Also it's for YAML compliance, this style in yaml is called a mapping 'flow style'.
-
-  Third, it's for the internal CFEngine parser. Since white space isn't look at, it can be ambiguous to have attributes and promise types right next to each other without a separator. Especially since CFEngine accepts any type of input in both of these places. This is were I tried to use new line tokenization, but it ended up being too complicated and require writing unsafe code.
+  This makes it a lot more readable, hopefully less ambiguous for the parser, and makes it a little easier to point out the promisers. They're all wearing hats!
 
 And that's it! 7 changes that make CFEngine simpler, more secure, YAML-compliant, and easier for newbies.
