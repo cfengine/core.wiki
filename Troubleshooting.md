@@ -26,14 +26,15 @@ bugs in CFEngine or the libraries it uses.
 ** for all components, add `--verbose` option.
 ** for daemons, add `--no-fork` option.
    For example:
-`
+
+```bash
 # /var/cfengine/bin/gdbscript /var/cfengine/bin/cf-serverd --no-fork &
 [1] 18790
 # outputting trace to '/root/cfgdb-cf-serverd.txt'
 [1]+  Done                    /var/cfengine/bin/gdbscript cf-serverd --no-fork
 # grep SIGSEGV /root/cfgdb-cf-serverd.txt
 Program received signal SIGSEGV, Segmentation fault.
-`
+```
 
 Obtain the trace from `/root/cfgdb-*.txt`
 
@@ -45,17 +46,17 @@ Obtain the trace from `/root/cfgdb-*.txt`
 ** for daemons, ad `--no-fork` option.
 
 For example:
-`
+```bash
 valgrind --leak-check=full \
   /var/cfengine/bin/cf-serverd --no-fork 2>/root/valgrind-cf-serverd &
-`
+```
 * If you are debugging a daemon, let it run for such a long time that you are confident that the consumed memory is a bug (remember that valgrind also consumes memory).
 * Send SIGINT to the valgrind process (prefixed memcheck)
-`
+```bash
 # ps -e|grep mem
  2194 pts/0    00:00:24 memcheck-x86-li
 # kill -SIGINT 2194
-`
+```
 
 After a successful memory trace has been obtained in `/root/valgrind-*.txt`,
 check the end of the trace to verify that at least 10-20MB are lost. Otherwise,
