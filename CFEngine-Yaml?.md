@@ -11,8 +11,8 @@ By asperous (Andy Chase)
     # body command control {     <- Special case, really draws it out.
     main:
         bundlesequence =: 
-            -   "def"
-            -   "test"
+              - "def"
+              - "test"
     
         inputs =:
             # Backwards compatible, tested in all these files:
