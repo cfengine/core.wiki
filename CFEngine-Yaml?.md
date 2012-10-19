@@ -1,4 +1,4 @@
-By asperous (Andy Chase)
+By asperous (Andy Chase) [Pull request here.](https://github.com/cfengine/core/pull/206)
 
 ```yaml
     ###############################################################################
