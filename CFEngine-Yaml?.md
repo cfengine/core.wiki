@@ -99,9 +99,7 @@ By asperous (Andy Chase) [Pull request here.](https://github.com/cfengine/core/p
 
 # Why Yaml?
 
-It's my personal favorite. No really, it's the most human readable and easily writable format, I don't think anything else would justify doing this for. CF syntax is sparse compared to something like json or (dare I say its terrible name) xml.
-
-Plus yaml is simaliar to .CF syntax. Just standardized and cleaner. You're still going to have the vars: and the any::, so don't worry about that Mark Burgess.
+Yaml is similar to .CF syntax. Just standardized and cleaner. Don't worry Mark Burgess, you're still going to have the `vars:` and the `any::`.
 
 Also it's declarative. It's not a programming language or based on one. It's just structured data, and that's exactly what CF syntax is. It's really a great fit.
 
@@ -119,7 +117,7 @@ The only changes I made are to the yacc parser file and lex lexing file. My impl
 
 Remember that the goal is simplicity, ease of learning, as well as yaml-compliance.
 
-1. Body Common Control {} is now Main:
+1. `Body Common Control {}` is now `Main:`
 
   This is the most important Body declaration of the entire file. If people new to the file can't find the starting point of the rest of the system, they can't center themselves and they don't know what's going on.
 
@@ -136,7 +134,7 @@ Remember that the goal is simplicity, ease of learning, as well as yaml-complian
 
   ~~'Bundles' is the strangest term for "A collection of Promises". It's the wrong term, we should focus on what they are, the structure allows you to store promises. Anyway proms is short for promises if you didn't catch that already.~~
 
-3. => is now =:
+3. `=>` is now `=:`
 
   This is for two reason. One for YAML compliancy. Two because it makes var assignment look more like an assignment. I couldn't make it just : because of how YACC works. It would be too ambigious.
 
