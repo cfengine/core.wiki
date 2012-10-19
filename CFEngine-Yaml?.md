@@ -32,7 +32,7 @@ By asperous (Andy Chase) [Pull request here.](https://github.com/cfengine/core/p
         methods:
             any::
                 ^"INIT MSG": # <- Promisers need to wear a hat ^
-                    -- usebundle =: init_msg # <- Double dash for constraint
+                    -- usebundle =: init_msg # <- Double dash for promise
                     -- comment =: "Just a pre-defined policy bundled with the package"
                     -- handle =: "main_methods_any_init_msg"
     
