@@ -9,4 +9,4 @@
 = Community Suggestions =
 * [[CFEngine Yaml Syntax |CFEngine Yaml?]]
 * [[Better Error Handling Archetecture |Better Error]]
-*  *  [[Common Problems for Inclusion|Better Error Problems]]
+** [[Common Problems for Inclusion|Better Error Problems]]
