@@ -6,6 +6,10 @@
 * [[How to report bugs|BugReport]]
 * [[Community resources|Resources]]
 
+= WiP =
+
+* [[Logging revamp]]
+
 = Community Suggestions =
 * [[CFEngine Yaml Syntax |CFEngine Yaml?]]
 * [[Better Error Handling Archetecture |Better Error]]
