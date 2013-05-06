@@ -26,7 +26,7 @@ bugs in CFEngine or the libraries it uses.
    For example:
 
 ```bash
-# gdb --args ./cf-agent/.libs/lt-cf-agent -KI -f POLICYFILE
+% gdb --args ./cf-agent/.libs/lt-cf-agent -KI -f POLICYFILE
 ```
 
 ## Memory leak 
