@@ -19,24 +19,15 @@ Common causes of hanging processes:
 Segfaults in CFEngine may be caused by the incorrect build environment or by
 bugs in CFEngine or the libraries it uses.
 
-* Install gdb.
-* Download [[gdbscript|http://cfengine.com/files/gdbscript]] and save it to `/var/cfengine/bin/gdbscript`.
-* Prepend `/var/cfengine/bin/gdbscript` to the command line to run the
-  faulting component,
+* Install GDB.
+** use `--args` option for GDB to pass options to the component
 ** for all components, add `--verbose` option.
 ** for daemons, add `--no-fork` option.
    For example:
 
 ```bash
-# /var/cfengine/bin/gdbscript /var/cfengine/bin/cf-serverd --no-fork &
-[1] 18790
-# outputting trace to '/root/cfgdb-cf-serverd.txt'
-[1]+  Done                    /var/cfengine/bin/gdbscript cf-serverd --no-fork
-# grep SIGSEGV /root/cfgdb-cf-serverd.txt
-Program received signal SIGSEGV, Segmentation fault.
+# gdb --args ./cf-agent/.libs/lt-cf-agent -KI -f POLICYFILE
 ```
-
-Obtain the trace from `/root/cfgdb-*.txt`
 
 ## Memory leak 
 
