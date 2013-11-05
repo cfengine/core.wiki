@@ -13,10 +13,10 @@ reported by those modules are treated as hard classes. Variables reported are pu
 
 The following files are run (but the order is not guaranteed):
 
-+ `$INPUTSDIR/env-detect/any/any/*.{detect,exe}`
++ `$INPUTSDIR/env-detect/*.{detect,exe}`
 + `$INPUTSDIR/env-detect/$(sys.class)/*.{detect,exe}`.
-+ `$INPUTSDIR/env-detect/any/$(sys.arch)/*.{detect,exe}`.
-+ `$INPUTSDIR/env-detect/$(sys.class)/$(sys.arch)/*.{detect,exe}`.
++ `$INPUTSDIR/env-detect/$(sys.arch)/*.{detect,exe}`.
++ `$INPUTSDIR/env-detect/$(sys.class)-$(sys.arch)/*.{detect,exe}`.
 
 `*.detect` files are run on non-Windows and if they are executable.
 `*.exe` files are run on Windows.
