@@ -20,9 +20,9 @@ running `promises.cf`:
 + `$INPUTSDIR/env-detect/$(sys.arch)/*.{detect,exe}`.
 + `$INPUTSDIR/env-detect/$(sys.class)-$(sys.arch)/*.{detect,exe}`.
 
-* `*.detect` files are run on non-Windows and if they are executable.
-* `*.exe` files are run on Windows.
-* Order of running `env-detect` files is not guaranteed.
+`*.detect` files are run on non-Windows and if they are executable.
+`*.exe` files are run on Windows.
+Order of running `env-detect` files is not guaranteed.
 
 ## Rationale
 
