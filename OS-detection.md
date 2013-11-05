@@ -1,5 +1,3 @@
-# Custom OS detection proposal
-
 ## Problem
 
 OS/distro detection code is fragile and hard to extend.
