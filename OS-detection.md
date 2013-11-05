@@ -7,7 +7,8 @@ OS/distro detection code is fragile and hard to extend.
 ## Idea
 
 After detecting built-in hard classes CFEngine runs a set of scripts using module protocol. Classes
-reported by those modules are treated as hard classes. Variables reported are put into `env` scope.
+reported by those modules are treated as hard classes. Variables reported are put into `env` scope
+by default (one can change scope by `^context` directive).
 
 ## Files layout
 
