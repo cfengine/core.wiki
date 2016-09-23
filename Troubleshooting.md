@@ -2,7 +2,7 @@
 
 Please follow the steps below before [[submitting a bug|BugReport]].
 
-## CFEngine appears to hang 
+## cf-agent appears to hang 
 
 It is important to determine what is hanging, i.e. whether it is CFEngine itself
 or something that CFEngine is interacting with. Run the program with `-v` and
@@ -11,7 +11,7 @@ for something.
 
 Common causes of hanging processes:
 
-* Berkeley DB database corruption: try to delete `*_db` files in `/var/cfengine`
+* DBM database corruption: try to delete `*.lmdb` files in `/var/cfengine`
 * Command processes that do not properly close their file descriptiors of child processes. Try running the commands with a shell enabled (`use_shell => "yes"`) and use `</dev/null >/dev/null` to close the descriptors.
 
 ## CFEngine generates a segmentation fault 
@@ -28,6 +28,26 @@ bugs in CFEngine or the libraries it uses.
 ```bash
 % gdb --args ./cf-agent/.libs/lt-cf-agent -KI -f POLICYFILE
 ```
+
+## Clients time out as remote cf-serverd is overloaded or waits for resources
+
+The symptom here is that CFEngine clients (e.g. cf-agent) does not get a timely response from a remote cf-serverd, e.g. when asking for new policy. You would see messages similar to the following on the CFEngine clients:
+
+```
+Failed to establish TLS connection: underlying network error (Connection reset by peer)
+No suitable server responded to hail
+```
+
+Some times cf-serverd is seen to use a lot of CPU time or memory, and this is likely due to it not being able to handle incoming connections fast enough so they start to pile up. It might also be using close to zero CPU, but connections still piles up In these cases it is important to understand why cf-serverd is not able to handle the connections fast enough.
+
+To see where the threads of cf-serverd is running at a given time, the following commands can be used
+
+```
+gdb -batch -p $(pgrep cf-serverd) -ex 'info threads' > info_threads.txt
+gdb -batch -p $(pgrep cf-serverd) -ex 'thread apply all bt' > backtrace.txt
+gdb -batch -p $(pgrep cf-serverd) -ex 'thread apply all bt full' > backtrace-full.txt
+```
+
 
 ## Memory leak 
 
