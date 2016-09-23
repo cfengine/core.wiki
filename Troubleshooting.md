@@ -38,7 +38,9 @@ Failed to establish TLS connection: underlying network error (Connection reset b
 No suitable server responded to hail
 ```
 
-Some times cf-serverd is seen to use a lot of CPU time or memory, and this is likely due to it not being able to handle incoming connections fast enough so they start to pile up. It might also be using close to zero CPU, but connections still piles up In these cases it is important to understand why cf-serverd is not able to handle the connections fast enough.
+If this happens on many of the clients, it is likely due to cf-serverd not being able to handle incoming connections fast enough so they start to pile up.
+
+Sometimes cf-serverd is seen to use a lot of CPU time or memory, but it might also be using close to zero CPU. In these cases it is important to understand why cf-serverd is not able to handle the connections fast enough.
 
 To see where the threads of cf-serverd is running at a given time, the following commands can be used
 
@@ -47,7 +49,7 @@ gdb -batch -p $(pgrep cf-serverd) -ex 'info threads' > info_threads.txt
 gdb -batch -p $(pgrep cf-serverd) -ex 'thread apply all bt' > backtrace.txt
 gdb -batch -p $(pgrep cf-serverd) -ex 'thread apply all bt full' > backtrace-full.txt
 ```
-
+With this debugging information you could see if the process is spending time waiting for DBM files, or executes a hot part of the code.
 
 ## Memory leak 
 
