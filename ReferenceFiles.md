@@ -43,7 +43,7 @@ VERSION_CODENAME=yakkety
 UBUNTU_CODENAME=yakkety
 ```
 
-### Mount Table
+## Mount Table
 
 ### /etc/mnttab (Solaris)
 
