@@ -42,3 +42,19 @@ PRIVACY_POLICY_URL="http://www.ubuntu.com/legal/terms-and-policies/privacy-polic
 VERSION_CODENAME=yakkety
 UBUNTU_CODENAME=yakkety
 ```
+
+### Mount Table
+
+### /etc/mnttab (Solaris)
+
+### /etc/mtab (Linux)
+    proc /proc proc rw,relatime 0 0
+    sysfs /sys sysfs rw,relatime 0 0
+    devtmpfs /dev devtmpfs rw,relatime,size=1918044k,nr_inodes=479511,mode=755 0 0
+    devpts /dev/pts devpts rw,relatime,gid=5,mode=620,ptmxmode=000 0 0
+    tmpfs /dev/shm tmpfs rw,relatime 0 0
+    /dev/xvda1 / ext4 rw,noatime,data=ordered 0 0
+    /dev/xvdb /opt/ ext4 rw,relatime,data=ordered 0 0
+    none /proc/sys/fs/binfmt_misc binfmt_misc rw,relatime 0 0
+
+### /etc/filesystems (AIX)
