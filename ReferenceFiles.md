@@ -15,6 +15,21 @@ This page aims to be a collection of system configuration files which can be use
     CPE_NAME="cpe:/o:amazon:linux:2016.09:ga"
     HOME_URL="http://aws.amazon.com/amazon-linux-ami/"
 
+### CoreOS
+
+```
+NAME=CoreOS
+ID=coreos
+VERSION=1185.3.0
+VERSION_ID=1185.3.0
+BUILD_ID=2016-11-01-0605
+PRETTY_NAME="CoreOS 1185.3.0 (MoreOS)"
+ANSI_COLOR="1;32"
+HOME_URL="https://coreos.com/"
+BUG_REPORT_URL="https://github.com/coreos/bugs/issues"
+```
+
+
 ### Debian 8.5
 
     PRETTY_NAME="Debian GNU/Linux 8 (jessie)"
