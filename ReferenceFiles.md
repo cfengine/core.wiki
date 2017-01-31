@@ -15,6 +15,26 @@ This page aims to be a collection of system configuration files which can be use
     CPE_NAME="cpe:/o:amazon:linux:2016.09:ga"
     HOME_URL="http://aws.amazon.com/amazon-linux-ami/"
 
+### Centos 7
+
+```
+NAME="CentOS Linux"
+VERSION="7 (Core)"
+ID="centos"
+ID_LIKE="rhel fedora"
+VERSION_ID="7"
+PRETTY_NAME="CentOS Linux 7 (Core)"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:centos:centos:7"
+HOME_URL="https://www.centos.org/"
+BUG_REPORT_URL="https://bugs.centos.org/"
+
+CENTOS_MANTISBT_PROJECT="CentOS-7"
+CENTOS_MANTISBT_PROJECT_VERSION="7"
+REDHAT_SUPPORT_PRODUCT="centos"
+REDHAT_SUPPORT_PRODUCT_VERSION="7"
+```
+
 ### CoreOS
 
 ```
@@ -56,6 +76,15 @@ BUG_REPORT_URL="http://bugs.launchpad.net/ubuntu/"
 PRIVACY_POLICY_URL="http://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
 VERSION_CODENAME=yakkety
 UBUNTU_CODENAME=yakkety
+```
+
+### Void Linux
+
+```
+NAME="void"
+ID="void"
+DISTRIB_ID="void"
+PRETTY_NAME="void"
 ```
 
 ## Mount Table
