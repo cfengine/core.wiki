@@ -140,6 +140,17 @@ VARIANT="Cloud Edition"
 VARIANT_ID=cloud
 ```
 
+### Alpine Linux
+
+```
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.5.2
+PRETTY_NAME="Alpine Linux v3.5"
+HOME_URL="http://alpinelinux.org"
+BUG_REPORT_URL="http://bugs.alpinelinux.org"
+```
+
 ## Mount Table
 
 ### /etc/mnttab (Solaris)
