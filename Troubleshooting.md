@@ -19,11 +19,16 @@ Common causes of hanging processes:
 Segfaults in CFEngine may be caused by the incorrect build environment or by
 bugs in CFEngine or the libraries it uses.
 
-* Install GDB.
-** use `--args` option for GDB to pass options to the component
-** for all components, add `--verbose` option.
-** for daemons, add `--no-fork` option.
-   For example:
+* Install GDB
+* Run the program in GDB from the command line
+    * use `--args` option for GDB to pass options to the component
+    * for all components, add `--verbose` option
+    * for daemons, add `--no-fork` option
+* At the gdb prompt, enter `run`
+* When the program stops/segfaults, enter `backtrace`
+* Copy info from gdb ( at least the last ~100 lines) into a ticket
+
+For example:
 
 ```bash
 % gdb --args ./cf-agent/.libs/lt-cf-agent -KI -f POLICYFILE
@@ -32,12 +37,15 @@ bugs in CFEngine or the libraries it uses.
 ## CFEngine generates programming error
 
 * Install GDB
-** use `--args` option for GDB to pass options to the component
-** for all components add `--verbose` option.
-** for daemons add `--no-fork` option.
-** On the gdb prompt `br __ProgrammingError`
-** On the gdb promit `run`
-** When it stops on the gdb prompt `backtrace`
+* Run the component under gdb from the command line:
+    * use `--args` option for GDB to pass options to the component
+    * for all components add `--verbose` option.
+    * for daemons add `--no-fork` option.
+* In the gdb prompt:
+    * Add a breakpoint for programming errors - `br __ProgrammingError`
+    * Start the program by typing `run`
+* When it stops on the gdb prompt, enter `backtrace`
+* Copy info from gdb (at least the last ~100 lines) into a ticket
 
 For example:
 
@@ -144,6 +152,6 @@ processes, and run `cf-agent -v` to see what's going on.
 
 ## Promises are not evaluated on second run 
 
-This is not a bug, but a feature. Have a look at [["Locks"
-section|https://cfengine.com/manuals/cf3-reference#When-and-where-are-promises-made_003f]]
+This is not a bug, but a feature. Have a look at [Locks
+section](https://cfengine.com/manuals/cf3-reference#When-and-where-are-promises-made_003f)
 in Reference Manual.
