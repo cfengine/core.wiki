@@ -3,17 +3,30 @@ This page aims to be a collection of system configuration files which can be use
 
 ## /etc/os-release
 
+### Alpine Linux
+
+```
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.5.2
+PRETTY_NAME="Alpine Linux v3.5"
+HOME_URL="http://alpinelinux.org"
+BUG_REPORT_URL="http://bugs.alpinelinux.org"
+```
+
 ### Amazon Linux 2016.09
 
-    NAME="Amazon Linux AMI"  
-    VERSION="2016.09"  
-    ID="amzn"  
-    ID_LIKE="rhel fedora"  
-    VERSION_ID="2016.09"
-    PRETTY_NAME="Amazon Linux AMI 2016.09"
-    ANSI_COLOR="0;33"
-    CPE_NAME="cpe:/o:amazon:linux:2016.09:ga"
-    HOME_URL="http://aws.amazon.com/amazon-linux-ami/"
+```
+NAME="Amazon Linux AMI"  
+VERSION="2016.09"  
+ID="amzn"  
+ID_LIKE="rhel fedora"  
+VERSION_ID="2016.09"
+PRETTY_NAME="Amazon Linux AMI 2016.09"
+ANSI_COLOR="0;33"
+CPE_NAME="cpe:/o:amazon:linux:2016.09:ga"
+HOME_URL="http://aws.amazon.com/amazon-linux-ami/"
+```
 
 ### Centos 7
 
@@ -33,6 +46,21 @@ CENTOS_MANTISBT_PROJECT="CentOS-7"
 CENTOS_MANTISBT_PROJECT_VERSION="7"
 REDHAT_SUPPORT_PRODUCT="centos"
 REDHAT_SUPPORT_PRODUCT_VERSION="7"
+```
+
+### CloudLinux
+
+```
+NAME="CloudLinux"
+VERSION="7.7 (Valery Bykovsky)"
+ID="cloudlinux"
+ID_LIKE="rhel fedora centos"
+VERSION_ID="7.7"
+PRETTY_NAME="CloudLinux 7.7 (Valery Bykovsky)"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:cloudlinux:cloudlinux:7.7:GA:server"
+HOME_URL="https://www.cloudlinux.com/"
+BUG_REPORT_URL="https://www.cloudlinux.com/support"
 ```
 
 ### CoreOS
@@ -63,39 +91,15 @@ BUG_REPORT_URL="https://github.com/coreos/bugs/issues"
 
 ### Debian 8.5
 
-    PRETTY_NAME="Debian GNU/Linux 8 (jessie)"
-    NAME="Debian GNU/Linux"
-    VERSION_ID="8"
-    VERSION="8 (jessie)"
-    ID=debian
-    HOME_URL="http://www.debian.org/"
-    SUPPORT_URL="http://www.debian.org/support"
-    BUG_REPORT_URL="https://bugs.debian.org/"
-
-### Ubuntu 16.10 (Yakkety Yak)
-
 ```
-NAME="Ubuntu"
-VERSION="16.10 (Yakkety Yak)"
-ID=ubuntu
-ID_LIKE=debian
-PRETTY_NAME="Ubuntu 16.10"
-VERSION_ID="16.10"
-HOME_URL="http://www.ubuntu.com/"
-SUPPORT_URL="http://help.ubuntu.com/"
-BUG_REPORT_URL="http://bugs.launchpad.net/ubuntu/"
-PRIVACY_POLICY_URL="http://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
-VERSION_CODENAME=yakkety
-UBUNTU_CODENAME=yakkety
-```
-
-### Void Linux
-
-```
-NAME="void"
-ID="void"
-DISTRIB_ID="void"
-PRETTY_NAME="void"
+PRETTY_NAME="Debian GNU/Linux 8 (jessie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="8"
+VERSION="8 (jessie)"
+ID=debian
+HOME_URL="http://www.debian.org/"
+SUPPORT_URL="http://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
 ```
 
 ### Fedora 24
@@ -140,15 +144,30 @@ VARIANT="Cloud Edition"
 VARIANT_ID=cloud
 ```
 
-### Alpine Linux
+### Ubuntu 16.10 (Yakkety Yak)
 
 ```
-NAME="Alpine Linux"
-ID=alpine
-VERSION_ID=3.5.2
-PRETTY_NAME="Alpine Linux v3.5"
-HOME_URL="http://alpinelinux.org"
-BUG_REPORT_URL="http://bugs.alpinelinux.org"
+NAME="Ubuntu"
+VERSION="16.10 (Yakkety Yak)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 16.10"
+VERSION_ID="16.10"
+HOME_URL="http://www.ubuntu.com/"
+SUPPORT_URL="http://help.ubuntu.com/"
+BUG_REPORT_URL="http://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="http://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+VERSION_CODENAME=yakkety
+UBUNTU_CODENAME=yakkety
+```
+
+### Void Linux
+
+```
+NAME="void"
+ID="void"
+DISTRIB_ID="void"
+PRETTY_NAME="void"
 ```
 
 ## Mount Table
