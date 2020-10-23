@@ -48,7 +48,7 @@ REDHAT_SUPPORT_PRODUCT="centos"
 REDHAT_SUPPORT_PRODUCT_VERSION="7"
 ```
 
-### CloudLinux
+### CloudLinux 7.7
 
 ```
 NAME="CloudLinux"
@@ -59,6 +59,21 @@ VERSION_ID="7.7"
 PRETTY_NAME="CloudLinux 7.7 (Valery Bykovsky)"
 ANSI_COLOR="0;31"
 CPE_NAME="cpe:/o:cloudlinux:cloudlinux:7.7:GA:server"
+HOME_URL="https://www.cloudlinux.com/"
+BUG_REPORT_URL="https://www.cloudlinux.com/support"
+```
+
+### CloudLinux 7.8
+
+```
+NAME="CloudLinux"
+VERSION="7.8 (Alexei Leonov)"
+ID="cloudlinux"
+ID_LIKE="rhel fedora centos"
+VERSION_ID="7.8"
+PRETTY_NAME="CloudLinux 7.8 (Alexei Leonov)"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:cloudlinux:cloudlinux:7.8:GA:server"
 HOME_URL="https://www.cloudlinux.com/"
 BUG_REPORT_URL="https://www.cloudlinux.com/support"
 ```
