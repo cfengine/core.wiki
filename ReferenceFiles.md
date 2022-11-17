@@ -48,6 +48,22 @@ CPE_NAME="cpe:/o:amazon:linux:2016.09:ga"
 HOME_URL="http://aws.amazon.com/amazon-linux-ami/"
 ```
 
+### Amazon Linux 2
+
+```
+NAME="Amazon Linux"
+VERSION="2"
+ID="amzn"
+ID_LIKE="centos rhel fedora"
+VERSION_ID="2"
+PRETTY_NAME="Amazon Linux 2"
+ANSI_COLOR="0;33"
+CPE_NAME="cpe:2.3:o:amazon:amazon_linux:2"
+HOME_URL="https://amazonlinux.com/"
+```
+
+Amazon Linux 2 is like EL7
+
 ### Centos 7
 
 ```
